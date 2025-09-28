@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard WhatsApp Bot - Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #075E54;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+        }
+
+        .status-badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-title {
+            color: var(--secondary);
+            font-size: 1.3em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .security-features {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .security-features .card-title {
+            color: white;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list i {
+            color: #4cd137;
+        }
+
+        .logs-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .log-time {
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .log-message {
+            color: var(--dark);
+        }
+
+        .log-success {
+            color: var(--primary);
+        }
+
+        .log-error {
+            color: var(--danger);
+        }
+
+        .log-warning {
+            color: var(--warning);
+        }
+
+        .tab-container {
+            margin-top: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .contact-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            background: rgba(37, 211, 102, 0.05);
+        }
+
+        .contact-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .contact-number {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .security-settings {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-left: 4px solid var(--primary);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                <i class="fab fa-whatsapp"></i>
+                WhatsApp Bot Admin Panel
+            </h1>
+            <div class="status-badge" id="statusIndicator">
+                <i class="fas fa-circle"></i>
+                <span id="statusText">Checking...</span>
+            </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="security-settings">
+            <h3><i class="fas fa-shield-alt"></i> Pengaturan Keamanan</h3>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 15px;">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="enableRateLimit" checked>
+                    <label for="enableRateLimit">Aktifkan Rate Limiting</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="enableSpamCheck" checked>
+                    <label for="enableSpamCheck">Deteksi Spam Otomatis</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="requireApproval" checked>
+                    <label for="requireApproval">Persetujuan Manual</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Group Selection -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-users"></i>
+                            Pilih Group Target
+                        </h2>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Group WhatsApp</label>
+                        <select class="form-select" id="groupSelect">
+                            <option value="">Loading groups...</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadGroupMembers()">
+                        <i class="fas fa-sync-alt"></i>
+                        Muat Ulang Data Group
+                    </button>
+                </div>
+
+                <!-- Push Kontak -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-share-alt"></i>
+                            Push Kontak ke Member
+                        </h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Pilih Kontak yang akan di-Push</label>
+                        <div class="contact-list" id="contactList">
+                            <div class="contact-item">
+                                <div class="contact-avatar">A</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Loading contacts...</div>
+                                    <div class="contact-number">...</div>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Pesan Pendamping (Opsional)</label>
+                        <textarea class="form-control" id="pushMessage" rows="3" placeholder="Contoh: Berikut kontak admin yang bisa dihubungi..."></textarea>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="pushContacts()" id="pushBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Push Kontak Terpilih
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Broadcast Message -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-bullhorn"></i>
+                            Broadcast Pesan
+                        </h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Pesan Broadcast</label>
+                        <textarea class="form-control" id="broadcastMessage" rows="4" placeholder="Tulis pesan broadcast di sini..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jenis Pesan</label>
+                        <select class="form-select" id="messageType">
+                            <option value="text">Text Biasa</option>
+                            <option value="important">Penting</option>
+                            <option value="announcement">Pengumuman</option>
+                            <option value="reminder">Pengingat</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="addSignature" checked>
+                            <label for="addSignature">Tambahkan tanda tangan admin</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-warning" onclick="sendBroadcast()" id="broadcastBtn">
+                        <i class="fas fa-broadcast-tower"></i>
+                        Kirim Broadcast
+                    </button>
+                </div>
+
+                <!-- Security Features -->
+                <div class="card security-features">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-shield-alt"></i>
+                            Fitur Keamanan Anti-Kenon
+                        </h2>
+                    </div>
+                    
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Rate Limiting - Mencegah spam berlebihan
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Validasi Group - Hanya group terdaftar
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Approval System - Butuh persetujuan manual
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Logging Lengkap - Semua aktivitas tercatat
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Anti-Flood Protection - Deteksi aktivitas mencurigakan
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Activity Logs -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-history"></i>
+                            Log Aktivitas
+                        </h2>
+                        <button class="btn" onclick="clearLogs()">
+                            <i class="fas fa-trash"></i>
+                            Bersihkan
+                        </button>
+                    </div>
+                    
+                    <div class="logs-container" id="logsContainer">
+                        <div class="log-entry">
+                            <span class="log-time">[00:00:00]</span>
+                            <span class="log-message">System initialized</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Global variables
+        let selectedGroup = null;
+        let groupMembers = [];
+        let rateLimitCount = 0;
+        const RATE_LIMIT_MAX = 10; // Max 10 requests per minute
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkBotStatus();
+            loadGroups();
+            startRateLimitReset();
+        });
+
+        // Check bot status
+        async function checkBotStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                const statusIndicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+                
+                if (data.status === 'connected') {
+                    statusIndicator.style.background = '#25D366';
+                    statusText.textContent = 'Connected';
+                    addLog('Bot status: Connected', 'success');
+                } else {
+                    statusIndicator.style.background = '#dc3545';
+                    statusText.textContent = 'Disconnected';
+                    addLog('Bot status: Disconnected', 'error');
+                }
+            } catch (error) {
+                document.getElementById('statusIndicator').style.background = '#dc3545';
+                document.getElementById('statusText').textContent = 'Error';
+                addLog('Error checking bot status', 'error');
+            }
+        }
+
+        // Load groups from API
+        async function loadGroups() {
+            try {
+                const response = await fetch('/api/groups');
+                const groups = await response.json();
+                
+                const groupSelect = document.getElementById('groupSelect');
+                groupSelect.innerHTML = '<option value="">Pilih Group...</option>';
+                
+                groups.forEach(group => {
+                    const option = document.createElement('option');
+                    option.value = group.id;
+                    option.textContent = `${group.name} (${group.memberCount} members)`;
+                    groupSelect.appendChild(option);
+                });
+                
+                addLog('Groups loaded successfully', 'success');
+            } catch (error) {
+                a
